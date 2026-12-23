@@ -30,4 +30,4 @@ Call `get_connection`: expect `authenticated: true`. Confirm the organization �
 
 ## 4. Hand off
 
-Publish-ready means: tools callable, authenticated, org confirmed, preference known. Then point at `/setup-pstack-omp` for model routing when the user runs poteto-mode — Artfct access and model routing are independent setups, in that order.
+Publish-ready means: tools callable, authenticated, org confirmed, preference known. Then point at `setup-pstack-omp` for model routing when the user runs poteto-mode — use the host's skill form from [`references/supported-clients.md`](references/supported-clients.md) (Claude Code / app / Cowork / Grok Build: `/artfct-pstack:setup-pstack-omp`; Codex CLI: `artfct-pstack:setup-pstack-omp`; Cursor, Antigravity, OMP, and other bare-slash hosts: `/setup-pstack-omp`). Artfct access and model routing are independent setups, in that order.

@@ -23,25 +23,25 @@ Infer the need from the message and the conversation. A named situation, such as
 
 Check the state that changes the answer, and mention it only when it does:
 
-- No `~/.omp/agent/config.yml` model routing means `/setup-pstack-omp` hasn't run for this user, so every role uses its default model.
+- No `~/.omp/agent/config.yml` model routing means `setup-pstack-omp` hasn't run for this user, so every role uses its default model.
 - No `verify-*` skill or other app harness in the project means agents have no scripted way to drive the app. Mention `/create-verification-skill` when the question is about proving a change works.
 - No formal verification skill in the project means no property is checked past what tests reach. Mention `/create-formal-verification-skill` when the question is about a race, an invariant, or another case tests rarely hit. When one exists and the code it covers changed after the commit it records as last in sync, mention `/maintain-formal-verification-skill` if the question touches that code.
 
 When the model config is missing and it matters, ask via `ctx.ui.confirm` whether the user wants to pick a model for each role and a reasoning budget now. It matters when the user is new, the question is about setup or cost, or the answer depends on which models run. Ask at most once per chat. If the need is also unclear, ask both questions together. Offer two choices:
 
-- Now: give them `/setup-pstack-omp` to type, and answer their question too.
-- Later: answer their question, and add one line saying every role keeps its default model until they run `/setup-pstack-omp`.
+- Now: give them the host's `setup-pstack-omp` form to type (from [`supported-clients.md`](../setup-artfct/references/supported-clients.md): `/artfct-pstack:setup-pstack-omp` on Claude Code / app / Cowork / Grok Build; `artfct-pstack:setup-pstack-omp` on Codex CLI; `/setup-pstack-omp` on Cursor, Antigravity, OMP, and other bare-slash hosts), and answer their question too.
+- Later: answer their question, and add one line saying every role keeps its default model until they run that setup command.
 
 ## Get set up
 
-0. Run [`/setup-artfct`](../setup-artfct/SKILL.md) if the Artfct plugin isn't installed and connected — everything proof-shaped depends on it.
+0. Run [`setup-artfct`](../setup-artfct/SKILL.md) if the Artfct plugin isn't installed and connected — everything proof-shaped depends on it. Tell the user the host form: `/artfct-pstack:setup-artfct` on Claude Code / app / Cowork / Grok Build; `artfct-pstack:setup-artfct` on Codex CLI; `/setup-artfct` on Cursor, Antigravity, OMP, and other bare-slash hosts.
 1. Install with `omp plugin link <path-to-artfct-pstack>` (or `/marketplace install artfct-pstack@<marketplace>` once published), then run `/reload-plugins` in the live session.
-2. Run [`/setup-pstack-omp`](../setup-pstack-omp/SKILL.md). It asks for a reasoning budget, maps a model to each role, and writes the role routing to the OMP agent config. The config applies to new chats. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
+2. Run [`setup-pstack-omp`](../setup-pstack-omp/SKILL.md) with the same host form as above. It asks for a reasoning budget, maps a model to each role, and writes the role routing to the OMP agent config. The config applies to new chats. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
 3. Start a real task with `/poteto-mode`, a goal, and a check that can pass or fail.
 
-Installing changes nothing until the user invokes a skill. Only `/setup-pstack-omp` loads from the user's words. The [README](../../README.md) and [guide page 1](../../docs/guide/01-setup.md) have the details. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).
+Installing changes nothing until the user invokes a skill. Only `setup-pstack-omp` loads from the user's words. The [README](../../README.md) lists each client's setup command; [guide page 1](../../docs/guide/01-setup.md) has the Cursor-shaped walkthrough. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).
 
-If cost is the worry, say where the tokens go and how to spend fewer. pstack spends extra tokens on subagents and review panels. Rerun `/setup-pstack-omp` and pick a smaller budget or cheaper models. A role set to `auto` or `inherit-parent` runs on the parent model, which saves tokens when the parent runs on a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Save `/poteto-mode` for work that needs rigor.
+If cost is the worry, say where the tokens go and how to spend fewer. pstack spends extra tokens on subagents and review panels. Rerun `setup-pstack-omp` (host form above) and pick a smaller budget or cheaper models. A role set to `auto` or `inherit-parent` runs on the parent model, which saves tokens when the parent runs on a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Save `/poteto-mode` for work that needs rigor.
 
 artfct-pstack skills run on every client in `skills/setup-artfct/references/supported-clients.md`. A step that needs a host-only feature, such as pinned `/poteto-mode`, the `sessionModes` loop, or `ctx.ui.*` dialogs (OMP extension), or Bugbot or Automations (Cursor), is skipped with a one-line note.
 
@@ -94,7 +94,7 @@ The default answer is `/poteto-mode`, which runs most of the others when its ste
 | Vet a performance number before reporting or acting on it | [`/benchmark-checklist`](../benchmark-checklist/SKILL.md) |
 | Run a large or cross-cutting change, or one to review after stepping away | [`/figure-it-out`](../figure-it-out/SKILL.md) |
 | Keep a decision log during a run, and review it afterward | [`/show-me-your-work`](../show-me-your-work/SKILL.md) |
-| Pick a model for each role and a reasoning budget | [`/setup-pstack-omp`](../setup-pstack-omp/SKILL.md) |
+| Pick a model for each role and a reasoning budget | [`setup-pstack-omp`](../setup-pstack-omp/SKILL.md) (host form in [`supported-clients.md`](../setup-artfct/references/supported-clients.md)) |
 | Turn their own working habits into a personal mode skill | [`/automate-me`](../automate-me/SKILL.md) |
 | Turn what a finished task taught into skill edits | [`/reflect`](../reflect/SKILL.md) |
 | Stop agents from repeating the same mistakes in this repo | [`/correct`](../correct/SKILL.md) |
@@ -140,9 +140,9 @@ Principles are one-rule skills that `/poteto-mode` reads and cites in its replie
 |---|---|
 | The mode stopped applying after a few turns | It was started with Enter. Pin `/poteto-mode`, or start each task with `/poteto-mode`. |
 | A question got treated as the next step of the last task | Say "new task", or say the turn doesn't need the mode. |
-| A new model choice had no effect | The config from `/setup-pstack-omp` applies to new chats. Start one. |
+| A new model choice had no effect | The config from `setup-pstack-omp` applies to new chats. Start one. |
 | Runs cost more than expected | See the cost paragraph under Get set up. |
-| A skill didn't load on its own | Only `/setup-pstack-omp` loads from the user's words. The others load when the user types them or when `/poteto-mode` runs them, and it doesn't run every skill. |
+| A skill didn't load on its own | Only `setup-pstack-omp` loads from the user's words. The others load when the user types them or when `/poteto-mode` runs them, and it doesn't run every skill. |
 | Parallel agents overwrote each other | Give each agent its own worktree. |
 | An overnight run moved but finished nothing | The `sessionModes` loop needs a check that can pass or fail, not a duration. See [guide page 7](../../docs/guide/07-overnight.md). |
 | The reply claims success from a green build | Ask for the real command, flow, stored value, or profile. That's the prove-it-works principle. |
