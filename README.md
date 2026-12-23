@@ -28,10 +28,16 @@ Full per-client matrix (15 harnesses): [`skills/setup-artfct/references/supporte
 
 ## Setup (required before `/poteto-mode` runs anything)
 
-```
-/setup-artfct       # first: connect the Artfct plugin so proof can publish
-/setup-pstack-omp   # then: detect host, pick pack + budget, write routing
-```
+Skill invocation is host-specific — match
+[`supported-clients.md`](skills/setup-artfct/references/supported-clients.md).
+Connect Artfct first, then configure models:
+
+| Client | Connect Artfct | Configure models |
+|---|---|---|
+| Claude Code / app / Cowork / Grok Build | `/artfct-pstack:setup-artfct` | `/artfct-pstack:setup-pstack-omp` |
+| Codex CLI | `artfct-pstack:setup-artfct` | `artfct-pstack:setup-pstack-omp` |
+| Cursor, Antigravity, and other bare-slash hosts | `/setup-artfct` | `/setup-pstack-omp` |
+| OMP | `/setup-artfct` | `/setup-pstack-omp` |
 
 Detects the host harness first and never leaves its registry — Codex resolves
 Codex models only. Picks a pack (`defaults | big-labs | chinese-labs | free |
