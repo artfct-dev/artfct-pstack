@@ -26,6 +26,8 @@ Full per-client matrix (15 harnesses): [`skills/setup-artfct/references/supporte
 | Copilot | `copilot plugin marketplace add artfct-dev/artfct-pstack`, then `copilot plugin install artfct-pstack@artfct-pstack` (no auth needed) | ✅ verified live |
 | Remaining (Devin, Kiro, ChatGPT, …) | plugin install or copy `skills/` into the harness skills dir; host-agnostic cores apply | 🟡 live pass blocked on account/GUI where noted in matrix |
 
+Connect Artfct (sign-in / MCP): [artfct.dev/connect](https://artfct.dev/connect?utm_source=github&utm_medium=readme&utm_campaign=artfct-pstack).
+
 ## Setup (required before `/poteto-mode` runs anything)
 
 ```
